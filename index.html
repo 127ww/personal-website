@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人网站</title>
+	<link rel="stylesheet" href="./css/new_file.css" />
+</head>
+<body>
+
+    <!--  悬浮导航系统 -->
+    <button id="nav-btn" class="nav-toggle-btn" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div id="floating-menu" class="floating-menu">
+        <ul class="nav-links">
+            <li><a onclick="switchPage('home')"> 😯返回主页</a></li>
+            <li><a onclick="switchPage('about')" id="link-about"> 😡关于我</a></li>
+            <li><a onclick="switchPage('album')" id="link-album"> 😎相册</a></li>
+            <li><a onclick="switchPage('game')" id="link-game"> 😋游戏</a></li>
+            <li><a onclick="switchPage('music')" id="link-music"> 🙂‍↔️音乐</a></li>
+            <li><a onclick="switchPage('contact')" id="link-contact">️🥰联系我</a></li>
+        </ul>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="main-content">
+
+        <!-- 主页 -->
+        <div id="section-home" class="page-section active">
+            <h1>HELLO WORLD</h1>
+            <p>欢迎来到我的个人空间</p>
+            <button class="btn-enter" onclick="switchPage('about')">即刻进入</button>
+        </div>
+
+        <!-- 关于我 -->
+		<div id="section-about" class="page-section">
+            <div class="about-split-wrapper">
+                
+                <div class="about-left-side"></div>
+                
+                <div class="about-right-side">
+                    <div class="glass-content-box">
+                        <h1 class="glass-title">关于我</h1>
+                        <h2 class="glass-subtitle">你好，我是 . 。</h2>
+                        <p class="glass-desc">
+                            这是我的个人网页。
+                            <br><br>
+                           没有什么东西，艰难生活。
+                            <br><br>
+                            失败总是贯彻人生始终。
+                        </p>
+                        
+                        <div class="glass-tags">
+                            <span class="g-tag">😭</span>
+                            <span class="g-tag">😭</span>
+                            <span class="g-tag">😭</span>
+                        </div>
+
+                        <div class="deco-circle c1"></div>
+                        <div class="deco-circle c2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 相册 -->
+    <div id="section-album" class="page-section">
+        <div class="content-card" style="background: transparent; box-shadow: none;">
+            <h1 class="content-title" style="color: white;">我的相册</h1>
+            <div class="carousel-shell">
+                <div class="carousel-content">
+                    <div class="carousel-item"></div>
+                    <div class="carousel-item"></div>
+                    <div class="carousel-item"></div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+				<!-- 游戏  -->
+		<div id="section-game" class="page-section">
+			<div class="game-split-wrapper">
+				
+				<div class="game-play-section">
+					<div class="game-content-box">
+						<h1 class="game-title">躲小球</h1>
+						
+						<div class="game-container">
+							<canvas id="gameCanvas" width="800" height="400"></canvas>
+							
+							<div id="game-ui" class="game-ui">
+								<div class="ui-content">
+									<h2 id="game-status-text">READY?</h2>
+									<p>鼠标控制光球 · 躲避红色陨石</p>
+									<button class="btn-start" onclick="startGame()">开始挑战</button>
+								</div>
+							</div>
+							
+							<div id="game-score">SCORE: 0</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="game-visual-section"></div>
+
+			</div>
+		</div>
+
+				<!-- 音乐 -->
+		  <div id="section-music" class="page-section">
+			  <div class="content-card music-card">
+				  <h1 class="content-title">我的歌单</h1>
+				  
+				  <div class="music-player-layout">
+					  <div class="vinyl-wrapper">
+						  <div class="vinyl-record" id="vinyl-record">
+							  <div class="vinyl-grooves"></div>
+							  <div class="vinyl-cover" style="background-image: url('./img/109951163787182416.jpg');">
+								  <div class="center-hole"></div>
+							  </div>
+						  </div>
+						  <div class="tone-arm"></div>
+					  </div>
+		  
+					  <div class="playlist-container">
+						  <div class="current-info">
+							  <h2 id="current-title">请选择一首歌曲</h2>
+							  <p id="current-artist">Ready to play</p>
+						  </div>
+						  
+						  <audio id="main-audio-player" controls class="main-audio">
+							  <source src="" type="audio/mpeg">
+							  您的浏览器不支持音频播放。
+						  </audio>
+		  
+						  <div class="stylish-list">
+							  <div class="song-item" onclick="playMusic('FACE', 'BROCKHAMPTON', 'img/FACE.mp3', './img/109951163787182416.jpg')">
+								  <span class="song-index">01</span>
+								  <div class="song-meta">
+									  <div class="song-name">FACE</div>
+									  <div class="song-art">BROCKHAMPTON</div>
+								  </div>
+								  <span class="play-icon">▶</span>
+							  </div>
+		  
+							  <div class="song-item" onclick="playMusic('softie', 'brakence', 'img/softie.mp3', './img/softie.jpg')">
+								  <span class="song-index">02</span>
+								  <div class="song-meta">
+									  <div class="song-name">softie</div>
+									  <div class="song-art">brakence</div>
+								  </div>
+								  <span class="play-icon">▶</span>
+							  </div>
+							  
+							  <div class="song-item" onclick="playMusic('Beauty', 'Layto', 'img/Beauty.mp3', './img/Beauty.jpg')">
+								  <span class="song-index">03</span>
+								  <div class="song-meta">
+									  <div class="song-name">Beauty</div>
+									  <div class="song-art">Layto</div>
+								  </div>
+								  <span class="play-icon">▶</span>
+							  </div>
+						  </div>
+					  </div>
+				  </div>
+			  </div>
+  </div>
+
+        <!-- 联系我 -->
+        <div id="section-contact" class="page-section">
+            <div class="contact-split-wrapper">
+                
+                <div class="contact-left-side">
+                    <div class="glass-form-box">
+                        <h1 class="glass-title2">保持联系</h1>
+                        <p class="glass-desc2">有任何想法或合作意向，<br>欢迎随时给我留言。</p>
+                        
+                        <form class="contact-form-stylish" onsubmit="submitForm(event)">
+                            <div class="input-group">
+                                <input type="text" required>
+                                <label>你的名字</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" required>
+                                <label>你的邮箱</label>
+                            </div>
+                            <div class="input-group">
+                                <textarea rows="3" required></textarea>
+                                <label>想对我说些什么...</label>
+                            </div>
+                            <button type="submit" class="btn-glass-submit">发送信件</button>
+                        </form>
+
+                        <div class="social-divider">
+                            <span>或者通过以下方式找到我</span>
+                        </div>
+                        
+                        <div class="social-icons">
+                            <a href="https://space.bilibili.com/513881586?spm_id_from=333.1365.0.0" target="_blank" class="social-btn bili">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.0.0-beta2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M488.6 104.1C505.3 122.2 513 143.8 511.9 169.8V372.2C511.5 398.6 502.7 420.3 485.4 437.3C468.2 454.3 446.3 463.2 419.9 464H92.02C65.57 463.2 43.81 454.2 26.74 436.8C9.682 419.4 .7667 396.5 0 368.2V169.8C.7667 143.8 9.682 122.2 26.74 104.1C43.81 87.75 65.57 78.77 92.02 78H121.4L96.05 52.19C90.3 46.46 87.42 39.19 87.42 30.4C87.42 21.6 90.3 14.34 96.05 8.603C101.8 2.868 109.1 0 117.9 0C126.7 0 134 2.868 139.8 8.603L213.1 78H301.1L375.6 8.603C381.7 2.868 389.2 0 398 0C406.8 0 414.1 2.868 419.9 8.603C425.6 14.34 428.5 21.6 428.5 30.4C428.5 39.19 425.6 46.46 419.9 52.19L394.6 78L423.9 78C450.3 78.77 471.9 87.75 488.6 104.1H488.6zM449.8 173.8C449.4 164.2 446.1 156.4 439.1 150.3C433.9 144.2 425.1 140.9 416.4 140.5H96.05C86.46 140.9 78.6 144.2 72.47 150.3C66.33 156.4 63.07 164.2 62.69 173.8V368.2C62.69 377.4 65.95 385.2 72.47 391.7C78.99 398.2 86.85 401.5 96.05 401.5H416.4C425.6 401.5 433.4 398.2 439.7 391.7C446 385.2 449.4 377.4 449.8 368.2L449.8 173.8zM185.5 216.5C191.8 222.8 195.2 230.6 195.6 239.7V273C195.2 282.2 191.9 289.9 185.8 296.2C179.6 302.5 171.8 305.7 162.2 305.7C152.6 305.7 144.7 302.5 138.6 296.2C132.5 289.9 129.2 282.2 128.8 273V239.7C129.2 230.6 132.6 222.8 138.9 216.5C145.2 210.2 152.1 206.9 162.2 206.5C171.4 206.9 179.2 210.2 185.5 216.5H185.5zM377 216.5C383.3 222.8 386.7 230.6 387.1 239.7V273C386.7 282.2 383.4 289.9 377.3 296.2C371.2 302.5 363.3 305.7 353.7 305.7C344.1 305.7 336.3 302.5 330.1 296.2C323.1 289.9 320.7 282.2 320.4 273V239.7C320.7 230.6 324.1 222.8 330.4 216.5C336.7 210.2 344.5 206.9 353.7 206.5C362.9 206.9 370.7 210.2 377 216.5H377z"/></svg>
+                                <span></span>
+                            </a>
+                            
+                            <a href="https://music.163.com/#/user/home?id=431236241" target="_blank" class="social-btn netease">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+								    <g>
+								        <path fill="none" d="M0 0h24v24H0z"/>
+								        <path d="M10.421 11.375c-.294 1.028.012 2.064.784 2.653 1.061.81 2.565.3 2.874-.995.08-.337.103-.722.027-1.056-.23-1.001-.52-1.988-.792-2.996-1.33.154-2.543 1.172-2.893 2.394zm5.548-.287c.273 1.012.285 2.017-.127 3-1.128 2.69-4.721 3.14-6.573.826-1.302-1.627-1.28-3.961.06-5.734.78-1.032 1.804-1.707 3.048-2.054l.379-.104c-.084-.415-.188-.816-.243-1.224-.176-1.317.512-2.503 1.744-3.04 1.226-.535 2.708-.216 3.53.76.406.479.395 1.08-.025 1.464-.412.377-.996.346-1.435-.09-.247-.246-.51-.44-.877-.436-.525.006-.987.418-.945.937.037.468.173.93.3 1.386.022.078.216.135.338.153 1.334.197 2.504.731 3.472 1.676 2.558 2.493 2.861 6.531.672 9.44-1.529 2.032-3.61 3.168-6.127 3.409-4.621.44-8.664-2.53-9.7-7.058C2.515 10.255 4.84 5.831 8.795 4.25c.586-.234 1.143-.031 1.371.498.232.537-.019 1.086-.61 1.35-2.368 1.06-3.817 2.855-4.215 5.424-.533 3.433 1.656 6.776 5 7.72 2.723.77 5.658-.166 7.308-2.33 1.586-2.08 1.4-5.099-.427-6.873a3.979 3.979 0 0 0-1.823-1.013c.198.716.389 1.388.57 2.062z"/>
+								    </g>
+								</svg>
+                                <span></span>
+                            </a>
+
+                            <a href="https://x.com/E0fNNGPP8r90399" target="_blank" class="social-btn douyin">
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" viewBox="0 0 24 24"><path d="M14.09,10.14L23.03-.02h-2.12l-7.76,8.82L6.96-.02H-.19l9.37,13.34L-.19,23.97H1.93l8.19-9.31,6.54,9.31h7.15l-9.72-13.83h0ZM20.91,22.48h-3.25l-6.47-9.05h0s-.95-1.33-.95-1.33L2.69,1.54h3.25l6.1,8.53.95,1.33,7.92,11.09Z"/></svg>                                <span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-right-side"></div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function toggleMenu() {
+            var menu = document.getElementById('floating-menu');
+            menu.classList.toggle('show');
+        }
+
+     
+        function switchPage(pageId) {
+          
+            var menu = document.getElementById('floating-menu');
+            menu.classList.remove('show');
+
+
+            var navBtn = document.getElementById('nav-btn');
+            if (pageId === 'home') {
+                navBtn.style.display = 'none'; 
+            } else {
+                navBtn.style.display = 'flex'; 
+            }
+
+
+            var sections = document.getElementsByClassName('page-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+                sections[i].style.display = 'none';
+            }
+
+            var targetSection = document.getElementById('section-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                if (pageId === 'home') {
+                    targetSection.style.display = 'flex';
+                } 
+				else if (pageId === 'about') {
+                    targetSection.style.display = 'flex';
+                } 
+				else if (pageId === 'contact') {
+				    targetSection.style.display = 'flex';
+				} 
+				else if (pageId === 'game') {
+				    targetSection.style.display = 'flex';
+				} 
+				else{
+                    targetSection.style.display = 'block';
+                }
+            }
+
+
+            var links = document.querySelectorAll('.nav-links a');
+            for (var i = 0; i < links.length; i++) {
+                links[i].classList.remove('active');
+            }
+            var targetLink = document.getElementById('link-' + pageId);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+        }
+
+        // 表单提交模拟
+        function submitForm(event) {
+            event.preventDefault();
+            alert("留言已发送！感谢你的来信。");
+        }
+		
+		// 音乐播放
+        function playMusic(title, artist, mp3Url, coverUrl) {
+
+            var audioPlayer = document.getElementById('main-audio-player');
+            var titleEl = document.getElementById('current-title');
+            var artistEl = document.getElementById('current-artist');
+            var recordEl = document.getElementById('vinyl-record');
+            var wrapperEl = document.querySelector('.vinyl-wrapper');
+            var coverEl = document.querySelector('.vinyl-cover');
+
+
+            titleEl.innerText = title;
+            artistEl.innerText = artist;
+
+            audioPlayer.src = mp3Url;
+            coverEl.style.backgroundImage = "url('" + coverUrl + "')";
+
+            //  播放音频
+            var playPromise = audioPlayer.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // 播放成功
+                }).catch(error => {
+                    console.log("音频播放需用户交互或文件不存在");
+                });
+            }
+
+
+            wrapperEl.classList.add('active');
+            recordEl.classList.add('playing');
+        }
+
+
+        var mainAudio = document.getElementById('main-audio-player');
+        mainAudio.onpause = function() {
+            document.getElementById('vinyl-record').classList.remove('playing');
+            document.querySelector('.vinyl-wrapper').classList.remove('active');
+        };
+        mainAudio.onplay = function() {
+            document.getElementById('vinyl-record').classList.add('playing');
+            document.querySelector('.vinyl-wrapper').classList.add('active');
+        };
+		
+		/* --- 相册背景特效 --- */
+		function initAlbumStars() {
+		    var albumSection = document.getElementById('section-album');
+		    var starCount = 50; 
+		
+		    for (var i = 0; i < starCount; i++) {
+		        var star = document.createElement('div');
+		        star.classList.add('star-particle');
+		
+		        // 随机属性生成
+		        var leftPos = Math.random() * 100; // 水平位置 0% - 100%
+		        var size = Math.random() * 4 + 2;  // 大小 2px - 6px
+		        var duration = Math.random() * 5 + 5; // 飘动速度 5s - 10s
+		        var delay = Math.random() * 5;     // 随机延迟，防止同时出来
+		
+		        star.style.left = leftPos + '%';
+		        star.style.width = size + 'px';
+		        star.style.height = size + 'px';
+		        
+		        // 设置动画：名称 时长 匀速 无限循环 延迟
+		        star.style.animation = `floatUp ${duration}s linear infinite ${delay}s`;
+		
+		        // 放到相册版块里
+		        albumSection.appendChild(star);
+		    }
+		}
+		
+		// 页面加载完成后立即启动特效
+		window.addEventListener('load', initAlbumStars);
+		
+// 游戏
+		let canvas, ctx;
+		let gameRunning = false;
+		let score = 0;
+		let animationId;
+
+		let player = { x: 400, y: 350, radius: 10, color: '#3498db' };
+		let enemies = [];
+		let particles = []; 
+		function resizeCanvas() {
+		    canvas = document.getElementById('gameCanvas');
+		    if(!canvas) return;
+		    const rect = canvas.parentElement.getBoundingClientRect();
+		    canvas.width = rect.width;
+		    canvas.height = rect.height;
+		    player.y = canvas.height - 50; 
+		}
+		window.addEventListener('resize', resizeCanvas);
+
+		function startGame() {
+		    resizeCanvas();
+		    ctx = canvas.getContext('2d');
+
+		    gameRunning = true;
+		    score = 0;
+		    enemies = [];
+		    particles = [];
+		    document.getElementById('game-score').innerText = 'Score: 0';
+		    document.getElementById('game-ui').classList.add('hidden');
+
+		    canvas.addEventListener('mousemove', movePlayer);
+
+		    gameLoop();
+		}
+		
+
+		function movePlayer(e) {
+		    if (!gameRunning) return;
+		    const rect = canvas.getBoundingClientRect();
+		    player.x = e.clientX - rect.left;
+
+		    if (player.x < player.radius) player.x = player.radius;
+		    if (player.x > canvas.width - player.radius) player.x = canvas.width - player.radius;
+		}
+
+		function spawnEnemy() {
+
+		    if (Math.random() < 0.05 + (score * 0.0001)) { 
+		        const radius = Math.random() * 20 + 10; 
+		        enemies.push({
+		            x: Math.random() * canvas.width,
+		            y: -radius,
+		            radius: radius,
+		            speed: Math.random() * 3 + 2 + (score * 0.005), 
+		            color: '#e74c3c' 
+		        });
+		    }
+		}
+		
+		function gameLoop() {
+		    if (!gameRunning) return;
+		
+		    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+		    ctx.beginPath();
+		    ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+		    ctx.fillStyle = player.color;
+		    ctx.shadowBlur = 20;
+		    ctx.shadowColor = player.color;
+		    ctx.fill();
+		    ctx.shadowBlur = 0; 
+		
+
+		    spawnEnemy();
+		    for (let i = 0; i < enemies.length; i++) {
+		        let e = enemies[i];
+		        e.y += e.speed;
+		
+		        ctx.beginPath();
+		        ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+		        ctx.fillStyle = e.color;
+		        ctx.fill();
+		
+
+		        const dx = player.x - e.x;
+		        const dy = player.y - e.y;
+		        const distance = Math.sqrt(dx * dx + dy * dy);
+		
+		        if (distance < player.radius + e.radius) {
+		            gameOver();
+		            return; 
+		        }
+
+		        if (e.y > canvas.height + e.radius) {
+		            enemies.splice(i, 1);
+		            i--;
+		            score += 10;
+		            document.getElementById('game-score').innerText = 'Score: ' + score;
+		        }
+		    }
+		
+
+		    animationId = requestAnimationFrame(gameLoop);
+		}
+		
+
+		function gameOver() {
+		    gameRunning = false;
+		    canvas.removeEventListener('mousemove', movePlayer);
+		    cancelAnimationFrame(animationId);
+		    
+		    const ui = document.getElementById('game-ui');
+		    const title = document.getElementById('game-status-text');
+		    
+		    title.innerText = "GAME OVER!";
+		    title.style.color = "#e74c3c";
+		    ui.querySelector('p').innerText = "最终得分: " + score;
+		    ui.querySelector('button').innerText = "重新挑战";   
+		    ui.classList.remove('hidden');
+		}
+    </script>
+</body>
+</html>
